@@ -109,15 +109,14 @@ class DebrisEntry extends Entry {
 }
 
 class DataLogger {
-    // All the entries logged so far (private: others use getAllEntries())
     private ArrayList<Entry> entries;
+    private boolean loaded = false;
 
     public DataLogger() {
         entries = new ArrayList<Entry>();
+        FileHandler.load(this);
+        loaded = true;
     }
-
-    // The log methods return "" if the entry was saved,
-    // or the error message(s) if something is wrong.
 
     public String logSpeciesSighting(String species, String location, double latitude, double longitude, String date, int count) {
         Entry e = new SpeciesEntry(location.trim(), latitude, longitude, date.trim(), species.trim(), count);
@@ -134,7 +133,6 @@ class DataLogger {
         return saveEntry(e);
     }
 
-    // Checks an entry. Returns "" if it is valid, or the error message(s) if not.
     public String validateEntry(Entry e) {
         String errors = "";
 
@@ -179,14 +177,13 @@ class DataLogger {
             }
         }
 
-        return errors; 
+        return errors;
     }
 
     public ArrayList<Entry> getAllEntries() {
         return new ArrayList<Entry>(entries);
     }
 
-    // Validates the entry, then gives it an id and severity and saves it
     private String saveEntry(Entry e) {
         String errors = validateEntry(e);
         if (!errors.equals("")) {
@@ -197,11 +194,13 @@ class DataLogger {
         if (e.isHighSeverity()) {
             e.setSeverity("high");
         }
+        if (loaded && !FileHandler.save(e)) {
+            return "Could not save to file.";
+        }
         entries.add(e);
         return "";
     }
 
-    // Checks that the date looks like YYYY-MM-DD
     private boolean isValidDate(String date) {
         if (date.length() != 10 || date.charAt(4) != '-' || date.charAt(7) != '-') {
             return false;
