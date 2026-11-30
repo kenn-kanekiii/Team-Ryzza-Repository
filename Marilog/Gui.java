@@ -90,20 +90,19 @@ abstract class Screen extends JScrollPane {
     void done() { page.finish(); page.revalidate(); page.repaint(); }
 
     /** Teal gradient title card used at the top of every screen. */
-    static Round hero(String eyebrow, String title, float titleSize, String text, int textWidth, Component art) {
-        Round r = UI.card(28, null, 24).gradient(UI.TEAL, UI.INK);
-        r.setLayout(new BorderLayout(8, 0));
-        JPanel left = UI.col();
-        UI.row(left, UI.eyebrow(eyebrow, 10, UI.AQUA), 0);
-        UI.row(left, UI.wrapped(title, titleSize, true, Color.WHITE, textWidth), 8);
-        if (text != null) UI.row(left, UI.wrapped(text, 12, false, UI.PALE, textWidth), 8);
-        r.add(left, BorderLayout.CENTER);
-        JPanel a = new JPanel(new GridBagLayout());
-        a.setOpaque(false);
-        a.add(art);
-        r.add(a, BorderLayout.EAST);
-        return r;
-    }
+    static Round hero(String title, float titleSize, String text, int textWidth, Component art) {
+    Round r = UI.card(28, null, 24).gradient(UI.TEAL, UI.INK);
+    r.setLayout(new BorderLayout(8, 0));
+    JPanel left = UI.col();
+    UI.row(left, UI.wrapped(title, titleSize, true, Color.WHITE, textWidth), 0);          // gap is 0 now
+    if (text != null) UI.row(left, UI.wrapped(text, 12, false, UI.PALE, textWidth), 8);
+    r.add(left, BorderLayout.CENTER);
+    JPanel a = new JPanel(new GridBagLayout());
+    a.setOpaque(false);
+    a.add(art);
+    r.add(a, BorderLayout.EAST);
+    return r;
+}
 }
 
 /** The three reef sites used for quick-fill and for the sea-conditions station list. */
@@ -122,27 +121,20 @@ class Sites {
 // ===================================================================
 /** Colours, fonts and small builders shared by every screen (same values as the Figma file). */
 final class UI {
-    static final Color INK = new Color(0x0A4853), TEAL = new Color(0x0F7C87), AQUA = new Color(0x3CC3C9),
-        CORAL = new Color(0xFF6F59), BG = new Color(0xEEF7F6), MUTE = new Color(0x6B8F93),
-        LINE = new Color(0xD5E6E5), FOAM = new Color(0xE6F4F3), SOFT = new Color(0xF2F9F9),
+    static final Color INK = new Color(0x1D4380), TEAL = new Color(0x0F7C87), AQUA = new Color(0x79a2d9),
+        CORAL = new Color(0x00449a), BG = new Color(0xdfe6fe), MUTE = new Color(0x79a2d9),
+        LINE = new Color(0xc2cfff), FOAM = new Color(0xD4EAFF), SOFT = new Color(0xF2F9F9),
         FIELD = new Color(0xF5FAFA), TRACK = new Color(0xD9ECEC), RED = new Color(0xE5484D),
         GREEN = new Color(0x1FB36B), DKGREEN = new Color(0x127A49), PALEGREEN = new Color(0xE3F6EC),
         AMBER = new Color(0xE0A100), AMBERBG = new Color(0xFFF4DE), AMBERLINE = new Color(0xF2D79C),
-        AMBERTXT = new Color(0x8A5A00), SAND = new Color(0xFFF0D6), PALE = new Color(0xCFEFF0), PALE2 = new Color(0x9FD8DB);
+        AMBERTXT = new Color(0x8A5A00), SAND = new Color(0xFFF0D6), PALE = new Color(0xCFEFF0), PALE2 = new Color(0x9FD8DB),
+        REDALERT = new Color (0xf6e6e4), REDALERTTXT = new Color (0x801515), WHITE = new Color (0xf4f6fa), BLACK = new Color (0X1f1f1f), LEMON = new Color (0xc8eb74); 
 
     /** Inter if it is installed (the Figma font), otherwise the nearest system font. */
-    static final String FAMILY = pickFamily();
-
-    private static String pickFamily() {
-        Set<String> have = new HashSet<>(Arrays.asList(
-            GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()));
-        for (String f : new String[]{"Inter", "Segoe UI", "SF Pro Text", "Helvetica Neue", "Arial"})
-            if (have.contains(f)) return f;
-        return "SansSerif";
-    }
+    static final String FAMILY = "Montserrat";
 
     static Font font(float size, boolean bold) {
-        return new Font(FAMILY, bold ? Font.BOLD : Font.PLAIN, 12).deriveFont(size);
+        return new Font("Montserrat", bold ? Font.BOLD : Font.PLAIN, 12).deriveFont(size);
     }
 
     /** Font with letter-spacing (tracking in em) - used for the small uppercase eyebrow labels. */
@@ -187,9 +179,18 @@ final class UI {
         return p;
     }
 
+static JComponent iconBox(String name, int size, Color c) {
+    JPanel p = new JPanel(new GridBagLayout());
+    p.setOpaque(false);
+    Dimension d = new Dimension(size, size);
+    p.setPreferredSize(d); p.setMinimumSize(d); p.setMaximumSize(d);
+    p.add(new Ico(name, size, c));
+    return p;
+}
+
     static Round card(int radius, Color fill, int pad) {
         Round r = new Round(radius, fill);
-        r.setBorder(BorderFactory.createEmptyBorder(pad, pad, pad, pad));
+        r.setBorder(BorderFactory.createEmptyBorder(10, pad, pad, pad));
         return r;
     }
 
@@ -213,13 +214,13 @@ final class UI {
         JPanel p = new JPanel(new BorderLayout());
         p.setOpaque(false);
         JPanel left = col();
-        row(left, eyebrow(eyebrow, 10, MUTE), 0);
+        row(left, eyebrow(eyebrow, 12, INK), 0);
         row(left, label(title, 20, true, INK), 3);
         p.add(left, BorderLayout.WEST);
         if (pill != null) {
-            Round r = new Round(99, FOAM);
+            Round r = new Round(15, SOFT);
             r.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-            r.add(eyebrow(pill, 10, TEAL));
+            r.add(eyebrow(pill, 12, INK));
             JPanel wrap = new JPanel(new GridBagLayout());
             wrap.setOpaque(false);
             wrap.add(r);
@@ -227,6 +228,21 @@ final class UI {
         }
         return p;
     }
+public static void wrapLines(JPanel target, int size, Color color, int gap, String... lines) {
+    for (String line : lines) {
+        JTextArea area = new JTextArea(line);
+        area.setFont(new Font("Montserrat", Font.PLAIN, size));
+        area.setForeground(color);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        area.setEditable(false);
+        area.setFocusable(false);
+        area.setOpaque(false);
+        area.setBorder(null);
+        area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        UI.row(target, area, gap);
+    }
+}
 
     static Round button(String text, String icon, int vpad, int radius, Runnable action) {
         Round b = new Round(radius, INK);
@@ -242,12 +258,11 @@ final class UI {
         JPanel col = col();
         JPanel head = new JPanel(new BorderLayout());
         head.setOpaque(false);
-        head.add(eyebrow(label, 10, MUTE), BorderLayout.WEST);
         if (icon != null) head.add(new Ico(icon, 16, MUTE), BorderLayout.EAST);
         row(col, head, 0);
         Round box = new Round(14, boxFill).stroke(LINE);
         box.setLayout(new BorderLayout());
-        box.setBorder(BorderFactory.createEmptyBorder(5, 14, 5, 10));
+        box.setBorder(BorderFactory.createEmptyBorder(0, 14, 5, 10));
         box.add(inner, BorderLayout.CENTER);
         row(col, box, 6);
         return col;
@@ -299,13 +314,13 @@ final class UI {
 
     static final Map<String, Color[]> TYPE_COLORS = new HashMap<>();
     static {
-        TYPE_COLORS.put("coral", new Color[]{new Color(0xFFE6E1), CORAL});
-        TYPE_COLORS.put("species", new Color[]{new Color(0xDFF3F4), TEAL});
-        TYPE_COLORS.put("debris", new Color[]{new Color(0xFFF0D6), new Color(0xC98A12)});
+        TYPE_COLORS.put("coral", new Color[]{new Color(0xe6ff16), CORAL});
+        TYPE_COLORS.put("species", new Color[]{new Color(0xe6ff16), CORAL});
+        TYPE_COLORS.put("debris", new Color[]{new Color(0xe6ff16), CORAL});
     }
 
     static String typeIcon(String type) {
-        return type.equals("coral") ? "coral" : type.equals("species") ? "wave" : "alert";
+        return type.equals("coral") ? "coral" : type.equals("species") ? "turtle3" : "wave";
     }
 
     /** One logged observation: coloured badge, title + subtitle, value + unit (reads Gene's Entry objects). */
@@ -367,9 +382,9 @@ final class UI {
 
     /** Small pill button ("Mabini Reef", "Severe 85%", ...). */
     static Round chip(String text, boolean active, Runnable action) {
-        Round c = new Round(99, active ? INK : SOFT);
+        Round c = new Round(10, active ? INK : SOFT);
         c.setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
-        c.add(label(text, 11, true, active ? Color.WHITE : TEAL));
+        c.add(label(text, 11, true, active ? Color.WHITE : INK));
         click(c, action);
         return c;
     }
@@ -490,7 +505,7 @@ class RangeBar extends JComponent {
         g2.setColor(UI.TRACK);
         g2.fill(new RoundRectangle2D.Double(0, cy - 5, w, 10, 10, 10));
         double fx = 10 + (w - 20) * (value - min) / (double) (max - min);
-        g2.setPaint(new GradientPaint(0, 0, UI.AQUA, w, 0, UI.CORAL));
+        g2.setPaint(new GradientPaint(0, 0, UI.LEMON, w, 0, UI.INK));
         g2.fill(new RoundRectangle2D.Double(0, cy - 5, Math.max(10, fx), 10, 10, 10));
         g2.setColor(Color.WHITE); g2.fill(new Ellipse2D.Double(fx - 9, cy - 9, 18, 18));
         g2.setColor(UI.INK); g2.setStroke(new BasicStroke(2f));
@@ -636,13 +651,15 @@ final class SvgPath {
 final class Icons {
     private static final Path2D CORAL_A = SvgPath.parse("M47 92V59c0-8-8-12-13-19-4-5-5-11-2-17 8 4 12 11 12 19l3 3V18c0-5 3-10 8-13 4 6 4 13 0 19v20l5-5c0-10 4-18 13-23 3 9 0 18-8 25l-10 12v39H47Z");
     private static final Path2D CORAL_B = SvgPath.parse("M48 67 31 55c-8-4-16-3-22 2 6 7 14 9 23 5l16 13V67Zm7 1 12-11c8-5 16-4 23 0-5 8-14 10-22 6L55 77v-9Z");
-    private static final Path2D TURTLE_FINS = SvgPath.parse("M54 46C35 31 24 35 15 44c12 8 24 12 42 13M56 66C38 84 29 88 16 84c9-14 20-22 40-28M130 43c17-15 29-13 37-4-9 10-20 15-39 15M127 68c16 14 26 16 36 10-8-12-19-19-36-21");
+    private static final Path2D TURTLE_BODY = SvgPath.parse("M89 151c-6-1-7-2-7-4c1-2 8-7 17-11c5-3 6-5 4-8c0-1-1-1-1-2c-1-1-1-1-2-1c-9 2-25-1-38-6l-3-1l-2 2c-7 6-21 9-31 7c-7-2-3-7 10-13c4-2 5-3 5-5c0-1 0-1-3-3c-7-5-12-12-16-19c-1-3-1-3-2-3c-8 0-19-3-20-6c-1-3 1-4 18-9c2 0 3 0 3-1c2-7 9-16 16-21c5-4 5-7-1-10c-10-6-16-11-13-12c8-6 30-1 36 8c0 0 0 0 4-1c12-5 25-7 36-6c2 0 2 0 3-1c3-4 2-6-4-9c-11-6-18-11-16-13c5-4 23-4 33 1c12 6 18 21 13 33c-1 2-1 2 1 4c5 5 9 11 11 17c1 2 1 2 2 2c5 1 9 1 12 0c6-2 6-2 8-2c16-1 24 20 13 32c-5 5-12 6-19 2c-7-3-15-2-16 2c-3 6-6 12-11 16c-2 3-3 3-2 3c1 0 3 6 3 10c1 19-19 32-41 28Z");     // flippers, head, tail
+    private static final Path2D TURTLE_CELLS = SvgPath.parse("M90 115c0-1 0-1 0-8l0-7l8-5c4-2 7-4 8-4c0 0 14 13 14 13c0 1-7 5-10 7c-6 3-16 5-20 4ZM81 113c-8-2-23-8-27-11c-1 0 0-1 7-6l7-5l7 4c5 3 8 5 8 5c0 0 0 3 0 7l0 7l-2-1ZM117 92l-8-7l0-9l0-10l8-5c5-4 8-6 8-6c1 0 3 3 4 6c5 11 4 25-3 36c-2 3-1 3-9-5ZM46 97c-17-13-19-25-6-38c2-2 9-7 9-7c0 0 4 4 8 7l7 7l0 10l0 9l-2 2c-1 1-5 4-8 7c-3 2-6 4-6 4c-1 0-1 0-2-1ZM79 90l-8-5l0-9l0-9l8-5c4-2 8-4 8-4c0 0 4 2 8 4l8 4l0 10l0 9l-8 5c-5 2-8 4-8 4c0 0-4-2-8-4ZM61 55c-7-7-7-6-3-8c7-3 14-6 20-8c6-1 6-2 5 6l0 7l-7 4c-4 3-8 5-8 5c0 0-3-3-7-6ZM98 56l-8-4l0-7l0-7l2-1c9 0 20 4 27 10c3 2 3 2 0 4c-2 1-5 4-8 6c-6 5-4 5-13-1Z");
     private static final Path2D FISH_A = SvgPath.parse("M24 25c18-14 40-12 54 2-14 16-36 17-54 3L9 39l2-24 13 10Z");
     private static final Path2D FISH_B = SvgPath.parse("M93 59c16-13 36-11 49 2-13 14-33 16-49 3l-13 8 2-21 11 8Z");
     private static final Path2D FISH_C = SvgPath.parse("M112 20c11-9 25-7 34 2-9 10-23 11-34 2l-9 6 1-15 8 5Z");
 
-    static boolean isArt(String n) { return n.equals("coral") || n.equals("turtle") || n.equals("fish"); }
-    static double aspect(String n) { return n.equals("turtle") ? 110.0 / 180 : n.equals("fish") ? 90.0 / 170 : 1.0; }
+    
+    static boolean isArt(String n) { return n.equals("coral") || n.equals("turtle") || n.equals("turtle2") || n.equals("turtle3") || n.equals("fish"); }
+    static double aspect(String n) { return n.equals("turtle") ? 152.0 / 180 :  n.equals("turtle2") ?  152.0 / 180 : n.equals("turtle3") ? 145.0 / 170 : n.equals("fish") ? 90.0 / 170 : 1.0; }
 
     /** Filled illustration scaled to the given width. */
     static void art(Graphics2D g, String name, double w, Color c) {
@@ -650,15 +667,21 @@ final class Icons {
         if (name.equals("coral")) {
             g.scale(w / 100, w / 100); g.setColor(c); g.fill(CORAL_A); g.fill(CORAL_B);
         } else if (name.equals("turtle")) {
-            g.scale(w / 180, w / 180); g.setColor(c);
-            g.fill(new Ellipse2D.Double(54, 29, 78, 54)); g.fill(TURTLE_FINS);
-            g.fill(new Ellipse2D.Double(126, 43, 26, 26));
-            g.setColor(UI.INK); g.fill(new Ellipse2D.Double(142, 50, 4, 4));
-        } else {
+            g.scale(w / 180, w / 180);
+            g.setColor(new Color(0x4A, 0x82, 0xC4)); g.fill(TURTLE_BODY);
+            g.setColor(new Color(0xA6, 0xD2, 0xFF)); g.fill(TURTLE_CELLS);
+        } else if (name.equals("turtle2")) {
+            g.scale(w / 200, w / 200);
+            g.setColor(c); g.fill(TURTLE_BODY);
+        }
+        else if (name.equals("turtle3")) {
+            g.scale(w / 190, w / 190);
+           g.setColor(c); g.fill(TURTLE_BODY);
+        }else {
             g.scale(w / 170, w / 170);
-            g.setColor(c); g.fill(FISH_A);
-            g.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), 184)); g.fill(FISH_B);
-            g.setColor(new Color(c.getRed(), c.getGreen(), c.getBlue(), 115)); g.fill(FISH_C);
+            g.setColor(new Color(0xf4f6fa)); g.fill(FISH_A);
+            g.setColor(new Color(0xf4f6fa)); g.fill(FISH_B);
+            g.setColor(new Color(0xbdd3ff)); g.fill(FISH_C);
         }
         g.setTransform(old);
     }
@@ -810,11 +833,9 @@ class ToastPane extends JComponent {
         int h = 28 + lines.size() * 18, x = 16, y = getHeight() - 68 - h - 12;
         g2.setColor(new Color(0, 0, 0, 40)); g2.fill(new RoundRectangle2D.Double(x, y + 3, w, h, 36, 36));
         g2.setColor(bg); g2.fill(new RoundRectangle2D.Double(x, y, w, h, 36, 36));
-        g2.setColor(new Color(255, 255, 255, 50)); g2.fill(new Ellipse2D.Double(x + 14, y + 14, 24, 24));
         g2.setColor(Color.WHITE); g2.setFont(UI.font(14, true));
-        g2.drawString(mark, x + 26 - g2.getFontMetrics().stringWidth(mark) / 2f, y + 31);
-        g2.setFont(UI.font(13, false));
-        for (int i = 0; i < lines.size(); i++) g2.drawString(lines.get(i), x + 50, y + 28 + i * 18);
+        g2.setFont(UI.font(13, true));
+        for (int i = 0; i < lines.size(); i++) g2.drawString(lines.get(i), x + 22, y + 28 + i * 18);
         g2.dispose();
     }
 }

@@ -1,9 +1,10 @@
-// Kylle main window
 import java.awt.*;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.*;
+
+import java.awt.image.BufferedImage;
 
 public class Main extends JFrame implements Gui.Host {
 
@@ -25,7 +26,6 @@ public class Main extends JFrame implements Gui.Host {
     public Main() {
         super("Marilog - Citizen Science & Biodiversity Tracker");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        if (LOAD_SAMPLE_DATA) loadSampleData();
 
         alertsScreen = new AlertsUI(this, logger, alerts);
         screens.put("Home", new HomeScreenUI(this, logger));
@@ -50,46 +50,44 @@ public class Main extends JFrame implements Gui.Host {
         go("Home");
     }
 
-    private void loadSampleData() {
-        LocalDate t = LocalDate.now();
-        logger.logCoralHealth("Mabini Reef", 13.74, 120.90, t.minusDays(3).toString(), 68);
-        logger.logSpeciesSighting("Green sea turtle", "Anilao Cove", 13.77, 120.91, t.minusDays(4).toString(), 3);
-        logger.logDebris("Tingloy Coast", 13.65, 121.11, t.minusDays(6).toString(), "Fishing line", 60);
-        logger.logCoralHealth("Anilao Cove", 13.77, 120.91, t.minusDays(30).toString(), 34);
-    }
 
+public JPanel showMenu() {
+    JPanel bar = new JPanel(new BorderLayout());
+    bar.setBackground(Color.WHITE);
 
-    public JPanel showMenu() {
-        JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(Color.WHITE);
-        bar.setBorder(BorderFactory.createEmptyBorder(14, 20, 14, 20));
-        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        brand.setOpaque(false);
-        Round mark = new Round(12, UI.INK);
-        mark.setBorder(BorderFactory.createEmptyBorder(7, 7, 7, 7));
-        mark.add(new Ico("coral", 22, UI.AQUA));
-        brand.add(mark);
-        JPanel names = UI.col();
-        JLabel n1 = UI.label("MARILOG", 15, true, UI.INK);
-        n1.setFont(UI.font(15, true, 0.07f));
-        JLabel n2 = UI.label("Citizen Science & Biodiversity Tracker", 8, false, UI.MUTE);
-        UI.row(names, n1, 0);
-        UI.row(names, n2, 1);
-        brand.add(names);
-        bar.add(brand, BorderLayout.WEST);
+    ImageIcon rawIcon = new ImageIcon(
+        getClass().getResource("/images/MariLog Header.png")
+    );
 
-        Round pill = new Round(99, UI.PALEGREEN);
-        pill.setLayout(new FlowLayout(FlowLayout.CENTER, 6, 6));
-        pill.add(new Circle(UI.GREEN, null, 7));
-        JLabel st = UI.label("STATION ONLINE", 9, true, UI.DKGREEN);
-        st.setFont(UI.font(9, true, 0.06f));
-        pill.add(st);
-        JPanel pw = new JPanel(new GridBagLayout());
-        pw.setOpaque(false);
-        pw.add(pill);
-        bar.add(pw, BorderLayout.EAST);
-        return bar;
-    }
+    JLabel headerImg = new JLabel() {
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+
+            Graphics2D g2d = (Graphics2D) g.create();
+
+            g2d.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC
+            );
+
+            g2d.drawImage(
+                rawIcon.getImage(),
+                0, 0,
+                getWidth(), getHeight(),
+                this
+            );
+
+            g2d.dispose();
+        }
+    };
+
+    headerImg.setPreferredSize(new Dimension(390, 64));
+
+    bar.add(headerImg, BorderLayout.CENTER);
+
+    return bar;
+}
 
     private JPanel bottomNav() {
         JPanel bar = new JPanel(new GridLayout(1, 4));
@@ -122,7 +120,10 @@ public class Main extends JFrame implements Gui.Host {
         screens.get("Home").refresh();
         updateBadge();
         if (a != null) toast.show("HIGH SEVERITY: " + a.getMessage(), "alert");
-        else toast.show("Observation saved to the shared field log.", "success");
+        else {
+        String hint = new RevisitScheduler().getHintText(saved.getType(), ReportService.valueOf(saved));
+        toast.show("Observation saved. " + hint, "success");
+}
     }
 
     private void updateBadge() {

@@ -1,11 +1,12 @@
 //ALERT SCREEN AND OPEN METEO API (weatherService)
-
 import java.util.ArrayList;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 class AlertScreen {
 
@@ -36,14 +37,54 @@ class AlertScreen {
         return alert;
     }
 
+        private static class SeasonRule {
+        final String message;
+        final int startMonth, startDay, endMonth, endDay;
+
+
+        //SEASONAL ALERTS 
+    SeasonRule(String message, int startMonth, int startDay, int endMonth, int endDay) {
+            this.message = message;
+            this.startMonth = startMonth; this.startDay = startDay;
+            this.endMonth = endMonth;     this.endDay = endDay;
+        }
+
+        boolean isActive(LocalDate d) {
+            int today = d.getMonthValue() * 100 + d.getDayOfMonth();   // e.g. Nov 28 -> 1128
+            int start = startMonth * 100 + startDay;
+            int end = endMonth * 100 + endDay;
+            if (start <= end) {
+                return today >= start && today <= end;
+            }
+            return today >= start || today <= end;                     // wraps around new year
+        }
+    }
+
+    // PLACEHOLDER dates: verify with BFAR, DENR, and UP MSI before final  (FOR DEMONSTRATION LANG)
+    private static final java.util.List<SeasonRule> RULES = java.util.Arrays.asList(
+        new SeasonRule("Turtle nesting season: avoid disturbing beaches and nests.", 9, 1, 2, 28),
+        new SeasonRule("Coral spawning season: avoid anchoring and handling corals.", 3, 1, 5, 31),
+        new SeasonRule("Fishing ban in effect (sample Visayan Sea closure).", 11, 15, 2, 15)
+    );
+
     public ArrayList<String> checkSeasonalAlerts(String location, String date) {
         ArrayList<String> alerts = new ArrayList<String>();
-            // TODO: hardcoded seasonal rules
+        LocalDate d;
+        try {
+            d = LocalDate.parse(date.trim());
+        } catch (DateTimeParseException ex) {
+            return alerts;                      
+        }
+        for (SeasonRule r : RULES) {
+            if (r.isActive(d)) {
+                alerts.add(r.message);
+            }
+        }
         return alerts;
     }
 
     public static final double HEAT_WAVE_TEMP = 10; //31 dapat , for demonstration lang
-    public static final double ROUGH_SEA_WAVE = 2.5;   // wave height in m, this or higher (adjustable)
+    public static final double ROUGH_SEA_WAVE = 0.1;   // wave height in m, this or higher (adjustable)
 
 
     private WeatherService weather = new WeatherService();   
@@ -59,13 +100,14 @@ class AlertScreen {
             return warnings;
         }
         if (!Double.isNaN(waveHeight) && waveHeight >= ROUGH_SEA_WAVE) {
-            warnings.add(String.format("Rough seas: wave height %.1f m", waveHeight));
+            warnings.add(String.format(
+                "Rough seas (%.1f m WAVES): Possible Physical Coral Damage", waveHeight));
         }
 
-        if (seaTemp >= HEAT_WAVE_TEMP) {
-            warnings.add(String.format("Heat wave: sea surface temperature %.1f C", seaTemp));
+        if (!Double.isNaN(seaTemp) && seaTemp >= HEAT_WAVE_TEMP) {
+            warnings.add(String.format(
+                "Heat stress (SEA TEMP %.1f C): Coral Bleaching is Likely.", seaTemp));
         }
-
             if (warnings.isEmpty()) {
                 System.out.println("No weather warnings.");
             }

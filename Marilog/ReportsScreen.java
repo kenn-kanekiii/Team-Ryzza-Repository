@@ -16,21 +16,21 @@ class ReportsUI extends Screen {
 
     @Override void build() {
         page.removeAll();
-        page.put(hero("KYLIE \u00B7 STATION ARCHIVE", "Marine life report", 24,
-            "Filter shared observations, analyze reef health, and export the results.", 224, new Ico("coral", 56, UI.AQUA)), 0);
+        page.put(UI.heading("ANALYZE & EXPORT","Report Summary",  null), 2);
+        page.put(UI.eyebrow("  FILTERS", 12, UI.MUTE), 15);
 
         JPanel filters = new JPanel(new GridLayout(1, 2, 10, 0));
         filters.setOpaque(false);
         filters.add(UI.field("DATE (YYYY-MM-DD)", UI.textField(dateText, "All dates", v -> { dateText = v; fillResults(); }), null, Color.WHITE));
         filters.add(UI.field("LOCATION (TYPE A PLACE)", UI.textField(locText, "All locations", v -> { locText = v; fillResults(); }), null, Color.WHITE));
-        page.put(filters, 16);
+        page.put(filters, 6);
 
-        Round tabs = new Round(99, Color.WHITE);
+        Round tabs = new Round(10, Color.WHITE);
         tabs.setLayout(new GridLayout(1, 4, 6, 0));
         tabs.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
         for (String t : new String[]{"All", "Coral", "Species", "Debris"}) {
             boolean on = type.equals(t);
-            Round tab = new Round(99, on ? UI.INK : null);
+            Round tab = new Round(10, on ? UI.INK : null);
             tab.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 9));
             tab.add(UI.label(t, 12, true, on ? Color.WHITE : UI.MUTE));
             UI.click(tab, () -> { type = t; build(); });
@@ -68,9 +68,9 @@ class ReportsUI extends Screen {
         }
 
         Round obs = UI.card(22, UI.INK, 18);
-        UI.row(obs, UI.eyebrow("OBSERVATIONS", 10, UI.AQUA), 0);
+        UI.row(obs, UI.eyebrow("OBSERVATIONS", 10, UI.WHITE), 0);
         UI.row(obs, UI.label(String.format("%02d", shown.size()), 40, true, Color.WHITE), 4);
-        UI.row(obs, UI.label("Filtered records", 12, false, UI.PALE2), 4);
+        UI.row(obs, UI.label("Filtered records", 12, false, UI.WHITE), 4);
         UI.row(results, obs, badDate ? 12 : 0);
 
         JPanel two = new JPanel(new GridLayout(1, 2, 12, 0));
@@ -99,9 +99,9 @@ class ReportsUI extends Screen {
         UI.row(cl, UI.eyebrow("CORAL HEALTH", 10, UI.MUTE), 0);
         UI.row(cl, UI.label("Bleaching over time", 16, true, UI.INK), 3);
         ch.add(cl, BorderLayout.WEST);
-        Round tag = new Round(99, UI.FOAM);
+        Round tag = new Round(10, UI.FOAM);
         tag.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-        tag.add(UI.eyebrow("FIELD DATA", 9, UI.TEAL));
+        tag.add(UI.eyebrow("FIELD DATA", 9, UI.INK));
         JPanel tw = new JPanel(new GridBagLayout());
         tw.setOpaque(false);
         tw.add(tag);

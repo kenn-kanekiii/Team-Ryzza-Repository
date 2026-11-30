@@ -98,7 +98,7 @@ class ReportService {
     static String detailsOf(Entry e) {
         if (e instanceof SpeciesEntry) return ((SpeciesEntry) e).getSpeciesName();
         if (e instanceof DebrisEntry) return ((DebrisEntry) e).getDebrisType();
-        return "Coral health survey";
+        return "Coral health";
     }
 
     static String num(double v) {
