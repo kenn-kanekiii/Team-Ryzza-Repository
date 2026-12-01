@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 //LOG
-class LogScreen extends Screen {
+class UILog extends Screen {
     private static final String OTHER = "Other (type below)";
     private static final List<String> SPECIES = Arrays.asList("Green sea turtle", "Whale shark", "Clownfish", "Giant clam", "Blue-spotted ray", OTHER);
     private static final List<String> DEBRIS = Arrays.asList("Fishing line", "Plastic fragments", "Glass", "Oil / chemical", "Discarded net", OTHER);
@@ -21,7 +21,7 @@ class LogScreen extends Screen {
     private String species = SPECIES.get(0), debris = DEBRIS.get(0);
     private int value = 5;
 
-    LogScreen(Gui.Host host, DataLogger logger) { super(new Page(), host); this.logger = logger; build(); }
+    UILog(GUIToolkit.Host host, DataLogger logger) { super(new Page(), host); this.logger = logger; build(); }
 
     private static int defaultValue(String t) { return t.equals("coral") ? 5 : t.equals("species") ? 1 : 10; }
 
@@ -184,7 +184,7 @@ class LogScreen extends Screen {
             lat = Double.parseDouble(latText.trim());
             lon = Double.parseDouble(lonText.trim());
         } catch (NumberFormatException ex) {
-            host.toast("Latitude and longitude must be numbers (example: 13.74).", "error");
+            host.toast("Latitude and Longitude must be numbers (example: 13.74).", "error");
             return;
         }
         String errors;

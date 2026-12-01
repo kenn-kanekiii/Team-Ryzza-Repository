@@ -5,14 +5,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Collections;
 import java.util.List;
+import java.util.ArrayList;
 
 // REPORTS
 class ReportsUI extends Screen {
     private final DataLogger logger;
     private String type = "All", dateText = "", locText = "", format = "JSON";
+    private static final int CHART_MAX = 12;
     private JPanel results;                                   // the part that is redrawn while you type
 
-    ReportsUI(Gui.Host host, DataLogger logger) { super(new Page(), host); this.logger = logger; build(); }
+    ReportsUI(GUIToolkit.Host host, DataLogger logger) { super(new Page(), host); this.logger = logger; build(); }
 
     @Override void build() {
         page.removeAll();
@@ -107,7 +109,14 @@ class ReportsUI extends Screen {
         tw.add(tag);
         ch.add(tw, BorderLayout.EAST);
         UI.row(chart, ch, 0);
-        UI.row(chart, new BarChart(shown), 14);
+                List<Entry> forChart = new ArrayList<>();
+        for (Entry e : shown) {                         // shown is newest first
+            if (!(e instanceof CoralEntry)) continue;   // chart is coral only
+            forChart.add(e);
+            if (forChart.size() == CHART_MAX) break;    // keep only the latest few
+        }
+        Collections.reverse(forChart);                  // oldest to newest, left to right
+        UI.row(chart, new BarChart(forChart), 14);
         UI.row(results, chart, 12);
 
         JPanel rh = new JPanel(new BorderLayout());

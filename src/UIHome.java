@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 //HOME
-class HomeScreenUI extends Screen {
+class UIHome extends Screen {
     private final DataLogger logger;
     
     private static final String DEFAULT_PLACE = Sites.ALL.keySet().iterator().next();   // used until something is logged
@@ -17,14 +17,14 @@ class HomeScreenUI extends Screen {
     private long tempFetchedAt = 0;
     private String fetchedKey = "";                                                     
     private int fetchId = 0;                                                            
-    private String shownWord = GreetingHero.greetingWord();
+    private String shownWord = UIHomeGreeting.greetingWord();
 
-    HomeScreenUI(Gui.Host host, DataLogger logger) {
+    UIHome(GUIToolkit.Host host, DataLogger logger) {
         super(new Page(), host);
         this.logger = logger;
         build();
         // flips "Araw" <-> "Gabi" while the app is open (checks once a minute)
-        new javax.swing.Timer(60_000, e -> { if (!shownWord.equals(GreetingHero.greetingWord())) build(); }).start();
+        new javax.swing.Timer(60_000, e -> { if (!shownWord.equals(UIHomeGreeting.greetingWord())) build(); }).start();
     }
 
     @Override void build() {
@@ -46,9 +46,9 @@ class HomeScreenUI extends Screen {
         boolean fetch = !tempLoading && System.currentTimeMillis() - tempFetchedAt > TEMP_STALE_MS;
         if (fetch) tempLoading = true;
 
-        shownWord = GreetingHero.greetingWord();
+        shownWord = UIHomeGreeting.greetingWord();
         String tempText = !Double.isNaN(seaTemp) ? String.format("%.1f \u00B0C", seaTemp) : tempLoading ? "--.- \u00B0C" : "No data";
-        page.put(new GreetingHero(shownWord, place, tempText, weatherCode), 10);
+        page.put(new UIHomeGreeting(shownWord, place, tempText, weatherCode), 10);
         
         Set<String> sites = new HashSet<>();
         for (Entry e : all) sites.add(e.getLocation().toLowerCase());

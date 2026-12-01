@@ -3,14 +3,14 @@ import java.awt.*;
 import java.awt.geom.*;
 
 /** Small weather icon drawn with shapes (no image files). Give it an Open-Meteo / WMO weather code. */
-class WeatherIcon extends JComponent {
+class UIHomeWeatherIcon extends JComponent {
     static final int SUN = 0, PARTLY = 1, CLOUD = 2, RAIN = 3, STORM = 4;
     private static final Color SUN_C = new Color(0xF7B731), CLOUD_C = new Color(0xAFC2D6),
                                DARK_CLOUD_C = new Color(0x7F93A8), DROP_C = new Color(0x3B8ED0);
     private int kind;
     private final int size;
 
-    WeatherIcon(int weatherCode, int size) {
+    UIHomeWeatherIcon(int weatherCode, int size) {
         this.size = size;
         this.kind = kindOf(weatherCode);
         setOpaque(false);

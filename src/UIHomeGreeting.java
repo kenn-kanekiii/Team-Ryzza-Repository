@@ -7,7 +7,7 @@ import java.awt.geom.Rectangle2D;
 import java.time.LocalTime;
 
 
-class GreetingHero extends JComponent {
+class UIHomeGreeting extends JComponent {
      // 0.518
     static final float GREETING_SIZE = 45f;                    // 44.9
     static final float PLACE_SIZE    = 15f;                      // 10.4
@@ -41,7 +41,7 @@ class GreetingHero extends JComponent {
     }
 
     /** weatherCode: WMO code from Open-Meteo, or -1 for "no icon yet". */
-GreetingHero(String word, String place, String temp, int weatherCode) {
+UIHomeGreeting(String word, String place, String temp, int weatherCode) {
     this.word = word;
     this.place = place;
     this.temp = temp;

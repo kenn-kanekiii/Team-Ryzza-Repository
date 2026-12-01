@@ -1,0 +1,27 @@
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	85
+species	Tingloy Coast	13.65	121.11	2026-12-01	PAting	50
+species	Tingloy Coast	13.65	121.11	2026-12-01	Green sea turtle	1
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	85
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	55
+coral	Tingloy Coast	13.65	121.11	2026-11-01	Coral health	85
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	55
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	55
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	25
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	5
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	25
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	55
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	85
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	55
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	5
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Anilao Cove	13.77	120.91	2026-12-01	Coral health	25
+coral	Tingloy Coast	13.65	121.11	2026-12-01	Coral health	85
+coral	Mabini Reef	13.74	120.9	2026-12-01	Coral health	100

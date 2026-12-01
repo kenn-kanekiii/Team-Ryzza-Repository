@@ -17,7 +17,7 @@ class AlertsUI extends Screen {
     }
 
     private final DataLogger logger;
-    private final AlertScreen alerts;                
+    private final AlertManager alerts;                
     private final WeatherService weather = new WeatherService();
     private final Map<String, double[]> stations = new LinkedHashMap<>(Sites.ALL);
     private final Map<String, Snapshot> cache = new HashMap<>();
@@ -26,7 +26,7 @@ class AlertsUI extends Screen {
     private String customName = null;
     private boolean loading = false;
 
-    AlertsUI(Gui.Host host, DataLogger logger, AlertScreen alerts) {
+    AlertsUI(GUIToolkit.Host host, DataLogger logger, AlertManager alerts) {
         super(new Page(), host);
         this.logger = logger; this.alerts = alerts;
         build();
@@ -212,6 +212,39 @@ class AlertsUI extends Screen {
             page.put(card, 10);
         }
 
+                // MODERATE / LOW REVISITS
+        List<Entry> revisit = new ArrayList<>();
+        for (Entry e : logger.getAllEntries()) {
+            if (alerts.checkSeverity(e)) continue;                                              // already in the critical section
+            if (scheduler.getRevisitDays(e.getType(), ReportService.valueOf(e)) == 0) continue; // species: no revisit
+            if (!isLatestAtSite(e)) continue;                                                   // newest per site and type only
+            revisit.add(e);
+        }
+        Collections.reverse(revisit);
+
+        if (!revisit.isEmpty()) {
+            page.put(UI.heading("REVISIT SCHEDULE", "Upcoming checks", String.valueOf(revisit.size())), 20);
+        }
+        for (Entry e : revisit) {
+            int days = scheduler.getRevisitDays(e.getType(), ReportService.valueOf(e));
+            String level = days <= 21 ? "MODERATE" : "LOW";
+
+            Round card = UI.card(20, Color.WHITE, 0);
+            card.setLayout(new BorderLayout(12, 0));
+            card.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 16));
+            JPanel t = UI.col();
+            UI.row(t, UI.eyebrow(level + " \u00B7 " + e.getType().toUpperCase(), 9, UI.INK), 0);
+            UI.row(t, UI.label(ReportService.detailsOf(e), 16, true, UI.INK), 4);
+            UI.row(t, UI.wrapped(e.getSummary() + " at " + e.getLocation() + " on " + e.getDate() + ".",
+                12, false, UI.BLACK, 285), 4);
+            String sched = scheduler.getScheduleText(e.getType(), ReportService.valueOf(e), e.getDate()).trim();
+            if (!sched.isEmpty()) {
+                UI.row(t, UI.wrapped(sched, 12, true, UI.INK, 285), 4);
+            }
+            card.add(t, BorderLayout.CENTER);
+            page.put(card, 10);
+        }
+
         page.put(UI.heading("MARINE CALENDAR", "Seasonal notices", null), 20);
         String stationName = site.endsWith(" (last entry)") ? site.substring(0, site.length() - 13) : site;
         ArrayList<String> seasonal = alerts.checkSeasonalAlerts(stationName, LocalDate.now().toString());
@@ -243,5 +276,15 @@ class AlertsUI extends Screen {
         v.setAlignmentX(Component.CENTER_ALIGNMENT); l.setAlignmentX(Component.CENTER_ALIGNMENT);
         r.add(v); r.add(Box.createVerticalStrut(4)); r.add(l);
         return r;
+    }
+        private boolean isLatestAtSite(Entry e) {
+        for (Entry other : logger.getAllEntries()) {
+            if (other.getType().equals(e.getType())
+                    && other.getLocation().equalsIgnoreCase(e.getLocation())
+                    && other.getId() > e.getId()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

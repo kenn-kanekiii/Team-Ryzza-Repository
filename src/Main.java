@@ -6,7 +6,7 @@ import javax.swing.*;
 
 import java.awt.image.BufferedImage;
 
-public class Main extends JFrame implements Gui.Host {
+public class Main extends JFrame implements GUIToolkit.Host {
 
     private Entry lastLogged;
 
@@ -15,7 +15,7 @@ public class Main extends JFrame implements Gui.Host {
     private static final int NAV_H = 68;
 
     private final DataLogger logger = new DataLogger();              
-    private final AlertScreen alerts = new AlertScreen();            
+    private final AlertManager alerts = new AlertManager();            
     private final CardLayout cards = new CardLayout();
     private final JPanel body = new JPanel(cards);
     private final ToastPane toast = new ToastPane();
@@ -28,8 +28,8 @@ public class Main extends JFrame implements Gui.Host {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         alertsScreen = new AlertsUI(this, logger, alerts);
-        screens.put("Home", new HomeScreenUI(this, logger));
-        screens.put("Log", new LogScreen(this, logger));
+        screens.put("Home", new UIHome(this, logger));
+        screens.put("Log", new UILog(this, logger));
         screens.put("Alerts", alertsScreen);
         screens.put("Reports", new ReportsUI(this, logger));
         for (Map.Entry<String, Screen> s : screens.entrySet()) body.add(s.getValue(), s.getKey());

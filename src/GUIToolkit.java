@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
  * FRONT END holder class. Host (the messages screens can send to the main window) lives inside it
  * as Gui.Host, so that Java loads this whole file as soon as Main mentions "Gui".
  */
-public class Gui {
+public class GUIToolkit {
 
     /** What a screen can ask the main window to do. */
     interface Host {
@@ -44,9 +44,9 @@ public class Gui {
     }
 
     // ---- Factory methods: these reference each screen file, so compiling Gui.java compiles them all ----
-    static HomeScreenUI newHome(Host host, DataLogger logger) { return new HomeScreenUI(host, logger); }
-    static LogScreen newLog(Host host, DataLogger logger) { return new LogScreen(host, logger); }
-    static AlertsUI newAlerts(Host host, DataLogger logger, AlertScreen alerts) { return new AlertsUI(host, logger, alerts); }
+    static UIHome newHome(Host host, DataLogger logger) { return new UIHome(host, logger); }
+    static UILog newLog(Host host, DataLogger logger) { return new UILog(host, logger); }
+    static AlertsUI newAlerts(Host host, DataLogger logger, AlertManager alerts) { return new AlertsUI(host, logger, alerts); }
     static ReportsUI newReports(Host host, DataLogger logger) { return new ReportsUI(host, logger); }
 }
 
@@ -76,8 +76,8 @@ class Page extends JPanel implements Scrollable {
 /** Base for all screens: a scroll pane (scroll bar hidden, like a phone) around a Page. */
 abstract class Screen extends JScrollPane {
     final Page page;
-    final Gui.Host host;
-    Screen(Page p, Gui.Host host) {
+    final GUIToolkit.Host host;
+    Screen(Page p, GUIToolkit.Host host) {
         super(p, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         this.page = p; this.host = host;
         setBorder(null);

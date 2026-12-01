@@ -8,7 +8,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-class AlertScreen {
+class AlertManager {
 
     private ArrayList<Alert> alertHistory = new ArrayList<Alert>();
 
@@ -60,7 +60,7 @@ class AlertScreen {
         }
     }
 
-    // PLACEHOLDER dates: verify with BFAR, DENR, and UP MSI before final  (FOR DEMONSTRATION LANG)
+    // PLACEHOLDER dates: verify with BFAR, DENR, and UP MSI before final  (FOR DEMONSTRATION LANG) HARDCODED
     private static final java.util.List<SeasonRule> RULES = java.util.Arrays.asList(
         new SeasonRule("Turtle nesting season: avoid disturbing beaches and nests.", 9, 1, 2, 28),
         new SeasonRule("Coral spawning season: avoid anchoring and handling corals.", 3, 1, 5, 31),
@@ -85,7 +85,7 @@ class AlertScreen {
 
     public static final double HEAT_WAVE_TEMP = 10; //31 dapat , for demonstration lang
     public static final double ROUGH_SEA_WAVE = 0.1;   // wave height in m, this or higher (adjustable)
-
+    public static final double RUNOFF_RAIN_MM = 50;   // mm in 2 days, adjustable
 
     private WeatherService weather = new WeatherService();   
 
@@ -94,6 +94,7 @@ class AlertScreen {
 
         double seaTemp = weather.getSeaTemperature(latitude, longitude);
         double waveHeight = weather.getWaveHeight(latitude, longitude);
+        double rain = weather.getRainfall(latitude, longitude);
 
         if (Double.isNaN(seaTemp) && Double.isNaN(waveHeight)) {
             warnings.add("Weather data unavailable (no connection, or no ocean data here).");
@@ -102,6 +103,9 @@ class AlertScreen {
         if (!Double.isNaN(waveHeight) && waveHeight >= ROUGH_SEA_WAVE) {
             warnings.add(String.format(
                 "Rough seas (%.1f m WAVES): Possible Physical Coral Damage", waveHeight));
+        }
+        if (!Double.isNaN(rain) && rain >= RUNOFF_RAIN_MM) {
+            warnings.add(String.format("Heavy rain (%.0f mm): runoff may smother coral.", rain));
         }
 
         if (!Double.isNaN(seaTemp) && seaTemp >= HEAT_WAVE_TEMP) {
@@ -243,4 +247,32 @@ class WeatherService {
 
         return toNumber(body.substring(start, end));
     }
+
+        // Rain over yesterday + today in mm, or NaN if anything goes wrong
+    public double getRainfall(double latitude, double longitude) {
+        String url = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude
+                + "&longitude=" + longitude
+                + "&daily=precipitation_sum&past_days=1&forecast_days=1&timezone=Asia%2FManila";
+        String body = fetch(url);
+        if (body == null) return Double.NaN;
+
+        int daily = body.indexOf("\"daily\":{");
+        if (daily < 0) return Double.NaN;
+        String key = "\"precipitation_sum\":[";
+        int keyPos = body.indexOf(key, daily);
+        if (keyPos < 0) return Double.NaN;
+
+        int start = keyPos + key.length();
+        int end = body.indexOf(']', start);
+        if (end < 0) return Double.NaN;
+
+        double total = 0;
+        for (String part : body.substring(start, end).split(",")) {
+            try { total += Double.parseDouble(part.trim()); }
+            catch (NumberFormatException ex) { }      // skips "null"
+        }
+        return total;
+    }
+        public static final double RUNOFF_RAIN_MM = 50;   // mm in 2 days, adjustable
+
 }
