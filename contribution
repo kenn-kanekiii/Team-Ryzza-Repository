@@ -1,0 +1,39 @@
+# Individual Contributions – Team Ryzza (CS-2104)
+
+**Project:** MariLog: Citizen Science & Biodiversity Tracker  
+**Repository:** https://github.com/kenn-kanekiii/Team-Ryzza-Repository
+
+---
+
+## 1. Limjoco, Gene Kenneth V. (`25-06773`)
+- **GitHub Username:** [@kenn-kanekiii](https://github.com/kenn-kanekiii)
+- **Assigned Area:** Ecological Data Logging, Input Validation, and Persistence Layer
+- **Key Files & Components:**
+  - `Entry.java` — Designed the base observation data model and subtype behaviors (`getType()`, `isHighSeverity()`, `getSummary()`).
+  - `LogScreen.java` — Built the observation entry form supporting Species Sightings, Coral Health, and Coastal Debris, input validation error/success feedback, and the recent entries table.
+  - `FileHandler.java` — Implemented local file persistence (`marilog-data.txt`) to save new records and reload historical observations on startup.
+- **GitHub Commit / PR Evidence:**
+  - *Link commits/PRs from `https://github.com/kenn-kanekiii/Team-Ryzza-Repository/commits?author=kenn-kanekiii`*
+
+---
+
+## 2. Novio, Jann Aldred A. (`25-03612`)
+- **GitHub Username:** [@dredeu](https://github.com/dredeu)
+- **Assigned Area:** Severity Alerts, Seasonal Advisories, Revisit Scheduling, and Weather Integration
+- **Key Files & Components:**
+  - `AlertScreen.java` & `AlertsScreenUI.java` — Implemented severity threshold detection (`>70%` coral bleaching and hazardous debris), alert banners, and seasonal marine advisories (spawning, turtle nesting, fishing bans).
+  - `RevisitScheduler.java` & `VisitPlanner.java` — Developed follow-up inspection interval calculations based on observation type and severity.
+  - `WeatherIcon.java` & Open-Meteo Integration — Implemented live sea surface temperature and wave height retrieval with heat-stress and rough-sea warning thresholds.
+- **GitHub Commit / PR Evidence:**
+  - *Link commits/PRs from `https://github.com/kenn-kanekiii/Team-Ryzza-Repository/commits?author=dredeu`*
+
+---
+
+## 3. Moren, Kylle P. (`25-06751`)
+- **GitHub Username:** [@Kylle55](https://github.com/Kylle55)
+- **Assigned Area:** Main Application Window, Home Dashboard, Reporting Analytics, and File Exports
+- **Key Files & Components:**
+  - `Main.java`, `Gui.java`, `HomeScreen.java`, `GreetingHero.java`, `Fonts.java` — Built the main window container, screen navigation, home dashboard, and custom typography styling.
+  - `ReportsScreen.java` & `ReportService.java` — Implemented multi-criteria filtering (date/month, type, location), summary statistics (average bleaching, total sightings, most common debris), visual bleaching chart, and TXT/CSV/JSON report exports.
+- **GitHub Commit / PR Evidence:**
+  - *Link commits/PRs from `https://github.com/kenn-kanekiii/Team-Ryzza-Repository/commits?author=Kylle55`*
