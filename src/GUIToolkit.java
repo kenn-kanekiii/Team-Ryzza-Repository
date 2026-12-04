@@ -1,11 +1,3 @@
-/*
- * KYLIE MOREN  (Member 3)  -  FRONT END (everything the user sees)
- * Contains here: Gui (with Gui.Host), Page, Screen, Sites,
- *           and the design toolkit: UI, Round, Icons, Ico, Circle, RangeBar, MiniBar, NavItem, WrapText, SvgPath, BarChart, ToastPane
- * The four screens live in their own files: HomeScreenUI.java, LogScreen.java, AlertsScreen.java, ReportsUI.java
- * (Gui.java compiles them through the Gui.new...() methods below).
- * No report logic here - the screens call ReportService (ReportService.java), DataLogger and AlertScreen.
- */
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -30,10 +22,6 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * FRONT END holder class. Host (the messages screens can send to the main window) lives inside it
- * as Gui.Host, so that Java loads this whole file as soon as Main mentions "Gui".
- */
 public class GUIToolkit {
 
     /** What a screen can ask the main window to do. */
@@ -89,12 +77,11 @@ abstract class Screen extends JScrollPane {
     void refresh() { build(); }
     void done() { page.finish(); page.revalidate(); page.repaint(); }
 
-    /** Teal gradient title card used at the top of every screen. */
     static Round hero(String title, float titleSize, String text, int textWidth, Component art) {
     Round r = UI.card(28, null, 24).gradient(UI.TEAL, UI.INK);
     r.setLayout(new BorderLayout(8, 0));
     JPanel left = UI.col();
-    UI.row(left, UI.wrapped(title, titleSize, true, Color.WHITE, textWidth), 0);          // gap is 0 now
+    UI.row(left, UI.wrapped(title, titleSize, true, Color.WHITE, textWidth), 0);          
     if (text != null) UI.row(left, UI.wrapped(text, 12, false, UI.PALE, textWidth), 8);
     r.add(left, BorderLayout.CENTER);
     JPanel a = new JPanel(new GridBagLayout());
@@ -105,21 +92,16 @@ abstract class Screen extends JScrollPane {
 }
 }
 
-/** The three reef sites used for quick-fill and for the sea-conditions station list. */
+// The three reef sites used for quick-fill and for the sea-conditions station list.
 class Sites {
     static final Map<String, double[]> ALL = new LinkedHashMap<>();
     static {
-        ALL.put("Mabini Reef", new double[]{13.74, 120.90});
-        ALL.put("Anilao Cove", new double[]{13.77, 120.91});
-        ALL.put("Tingloy Coast", new double[]{13.65, 121.11});
+        ALL.put("Mabini Reef", new double[]{13.732, 120.955});
+        ALL.put("Anilao Cove", new double[]{13.761, 120.923});
+        ALL.put("Tingloy Coast", new double[]{13.616, 120.878});
     }
 }
 
-// ===================================================================
-// CODE BY: KYLIE MOREN (Member 3)
-// GUI toolkit: colours, fonts, rounded cards, icons and the marine illustrations (recreates the Figma look)
-// ===================================================================
-/** Colours, fonts and small builders shared by every screen (same values as the Figma file). */
 final class UI {
     static final Color INK = new Color(0x1D4380), TEAL = new Color(0x0F7C87), AQUA = new Color(0x79a2d9),
         CORAL = new Color(0x00449a), BG = new Color(0xdfe6fe), MUTE = new Color(0x79a2d9),

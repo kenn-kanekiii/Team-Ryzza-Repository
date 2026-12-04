@@ -68,6 +68,15 @@ class UILog extends Screen {
         }
         UI.row(form, quick, 8);
 
+
+        MapPicker map = new MapPicker("/images/batangas-map.png",
+        14.310342, 120.308988,    // top-left (NW): latitude, longitude
+        13.472516, 121.550846,    // bottom-right (SE): latitude, longitude
+        350,
+        (lat, lon) -> { latText = String.valueOf(lat); lonText = String.valueOf(lon); build(); });
+        map.setPinFromText(latText, lonText);
+        UI.row(form, map, 8);
+
         //LAT AND LONG EYEBROW
         JPanel splitRow = new JPanel(new GridLayout(1, 2, 10, 0)); 
         splitRow.setOpaque(false); 
