@@ -1,0 +1,31 @@
+# Testing & Validation Evidence – MariLog
+
+This document outlines the functional test cases, input validation checks, and persistence verifications conducted for **MariLog: Citizen Science & Biodiversity Tracker**.
+
+---
+
+## 1. Functional & Validation Test Cases
+
+| Test ID | Feature / Module | Test Scenario & Input | Expected Behavior | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | Species Logging (`LogScreen`) | Select **Species**, enter valid location, coordinates, date, species name (`Green Sea Turtle`), and count (`4`), then click Submit. | Entry passes validation, receives an ID, saves to `marilog-data.txt`, and appears in the recent entries table. | Passed |
+| **TC-02** | Numeric Input Validation | Enter non-numeric text (`"abc"`) or negative numbers (`-15`) in coral bleaching percentage or species count. | Catches `NumberFormatException` / range error; displays clear error message without crashing or saving invalid data. | Passed |
+| **TC-03** | Required Field & Date Validation | Leave location blank or enter an invalid date format (e.g., `2026-13-45`). | Validation rejects submission and prompts the user to fix missing/invalid fields. | Passed |
+| **TC-04** | High-Severity Coral Alert (`AlertScreen`) | Log a **Coral Health** observation with bleaching percentage set to `75%` (> 70% threshold). | Automatically flags the entry as high severity and triggers an immediate warning banner/alert. | Passed |
+| **TC-05** | Hazardous Debris & Revisit Schedule (`RevisitScheduler`) | Log a **Coastal Debris** observation with high concentration (e.g., `85` items/$100\text{ m}^2$). | Triggers a high-severity debris alert and computes a recommended follow-up inspection date. | Passed |
+| **TC-06** | Seasonal Marine Advisories | Open the Alerts screen and check advisories for dates overlapping turtle nesting, spawning, or fishing ban periods. | Displays matching seasonal notices with active date windows and conservation guidance. | Passed |
+| **TC-07** | Live Weather & Sea Conditions | Select a coastal site with valid coordinates and refresh weather data while online. | Queries Open-Meteo Marine API and displays current sea surface temperature, wave height, and applicable heat/rough-sea warnings. | Passed |
+| **TC-08** | Offline Weather Handling | Disconnect internet access and trigger a weather refresh on `AlertScreen`. | Gracefully catches network/IO exception and notifies the user without freezing the GUI. | Passed |
+| **TC-09** | Filtering & Summary Analytics (`ReportsScreen`) | Filter logged records by specific month, entry type, and location. | Table updates to matching records; summary displays accurate average bleaching %, total sightings, most common debris, and bar chart. | Passed |
+| **TC-10** | Report Export & Reload Persistence | Export filtered records to **TXT**, **CSV**, and **JSON**, then close and reopen the application. | Export files generate cleanly with formatted records; restarting `Main` reloads all previously saved records from `marilog-data.txt`. | Passed |
+
+---
+
+## 2. Application Screenshots
+
+> *Add screenshots captured from the running application into `docs/screenshots/` and link them below:*
+
+- **Home Dashboard (`HomeScreen.java`):** `docs/screenshots/01-home-screen.png`
+- **Ecological Data Logging & Validation (`LogScreen.java`):** `docs/screenshots/02-log-entry.png`
+- **High-Severity Alerts, Seasonal Notices & Weather (`AlertScreen.java`):** `docs/screenshots/03-alerts-weather.png`
+- **Filtered Reports, Chart & Export (`ReportsScreen.java`):** `docs/screenshots/04-reports-export.png`
