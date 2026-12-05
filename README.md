@@ -1,9 +1,9 @@
 # MariLog: Citizen Science & Biodiversity Tracker
 
-> A Java Swing desktop app for logging marine observations, getting early warnings, and exporting reports.
+> A Java Swing desktop app for logging marine observations, getting early warnings, and exporting reports.  
 > Supports **SDG 14 – Life Below Water**.
 
-**Team Ryzza (Team 6)** · CS-2104 · OOP 101 – Object-Oriented Programming · Computer Science Department · 1st Semester, AY 2026-2027
+**Team Ryzza (Team 6)** · CS-2104 · OOP 101 – Object-Oriented Programming · Computer Science Department · 1st Semester, AY 2026–2027
 
 ## Table of Contents
 
@@ -55,8 +55,9 @@ To build a Java program called MariLog that lets coastal communities and researc
 1. To let users log species sightings, coral health (bleaching percentage), and coastal debris, with all inputs checked and validated before they are saved to local storage.
 2. To automatically trigger an alert when a high-severity entry is logged, such as coral bleaching above 70% or a hazardous amount of debris (50 items per 100 m² or higher), and recommend follow-up revisit schedules.
 3. To let users filter entries by date, type, and location, view a statistical summary and coral bleaching chart, and export a report as TXT, CSV, or JSON.
-4. To warn users about seasonal events (spawning seasons, turtle nesting periods, fishing bans) and risky weather and sea conditions (heat waves, rough seas) retrieved via the Open-Meteo Marine API.
-5. To apply the OOP concepts learned in class (classes and objects, methods, encapsulation, inheritance, polymorphism, abstraction, and exception handling) in a working Java Swing program.
+4. To retrieve live sea surface temperature and wave height from the Open-Meteo Marine API so users can monitor risky sea conditions for their site.
+5. To warn users about seasonal events (spawning seasons, turtle nesting periods, fishing bans) and risky weather and sea conditions (heat waves, rough seas).
+6. To apply the OOP concepts learned in class (classes and objects, methods, encapsulation, inheritance, polymorphism, abstraction, and exception handling) in a working Java Swing program.
 
 ## 5. Target Users
 
@@ -64,7 +65,7 @@ To build a Java program called MariLog that lets coastal communities and researc
 |---|---|
 | Local researchers and marine scientists | Check the logged data, filter entries by date, type, and location, read the summary and coral bleaching bar chart, and export reports in the format they need (TXT, CSV, or JSON). |
 | Coastal communities (fisherfolk, residents, local organizations) | Log what they see (species, coral condition, debris) and check the high-severity alerts, seasonal warnings, and sea-condition warnings for their area. |
-| Citizen scientists and volunteers | Record standardized observations using the built-in reef site presets (Mabini Reef, Anilao Cove, Tingloy Coast) or custom coordinates, guided by the coral bleaching rubric. |
+| Citizen scientists and volunteers | Record standardized observations using built-in Batangas reef site presets or custom coordinates, guided by the coral bleaching rubric. |
 
 ## 6. Main Features
 
@@ -77,7 +78,7 @@ To build a Java program called MariLog that lets coastal communities and researc
 | **Seasonal alerts** | Warns about turtle nesting periods, coral spawning seasons, and fishing bans based on the current date (sample dates for demonstration). |
 | **Weather and sea condition warnings** | Retrieves live sea surface temperature and wave height from the Open-Meteo Marine API and flags heat stress or rough seas that may stress coral reefs. |
 | **Persistent storage** | Entries are saved in `marilog-data.txt` and loaded again when the app starts. |
-| **Dashboard GUI** | Java Swing app with four screens (Home, Log, Alerts, Reports) and an alert badge. The Home screen shows a time-based greeting, the sea temperature, and totals. |
+| **Dashboard GUI** | Java Swing app (390 × 720) with four screens (Home, Log, Alerts, Reports) and an alert badge. The Home screen shows a time-based greeting, the current sea temperature, and observation totals. |
 
 ### Revisit Schedule
 
@@ -103,7 +104,7 @@ To build a Java program called MariLog that lets coastal communities and researc
 
 ### Program Flow
 
-```
+```text
 START
 │   Run the program → Main.main()
 │   Create the ArrayList that holds all entries and load saved records
@@ -159,10 +160,10 @@ END
 | Technology | Used for |
 |---|---|
 | **Java (JDK 11 or newer)** | The whole application |
-| **Java Swing / AWT** | The desktop GUI (390 × 720 window, four screens, charts, toast banners) |
+| **Java Swing / AWT** | The desktop GUI (390 × 720 window, four screens, charts, toast banners, custom Montserrat typography) |
 | **`java.net.http.HttpClient`** | Calling the Open-Meteo Marine API (sea surface temperature and wave height) |
 | **Open-Meteo Marine API** | Live sea surface temperature and wave height (no API key needed) |
-| **`java.time` (LocalDate)** | Date validation, seasonal alert checks, and revisit date calculations |
+| **`java.time` (`LocalDate`)** | Date validation, seasonal alert checks, and revisit date calculations |
 | **`java.nio.file`** | Saving entries to `marilog-data.txt` and writing TXT, CSV, and JSON reports |
 | **Java Collections** | `ArrayList`, `HashMap`, `LinkedHashMap`, and `HashSet` for entries, alerts, weather caching, and site lists |
 | **Figma** | UI design reference for the colors, fonts, and layout |
@@ -170,70 +171,66 @@ END
 
 ## 8. Team Members and Roles
 
-| Member | GitHub | Role |
-|---|---|---|
-| Limjoco, Gene Kenneth V. | [kenn-kanekiii](https://github.com/kenn-kanekiii) | Data logging, file persistence, and the **Log Entry screen**. Methods: `logSpeciesSighting()`, `logCoralHealth()`, `logDebris()`, `validateEntry()`, `getAllEntries()`, and `FileHandler.save()` / `load()`. The screen has an entry type choice, site quick-fill presets, the coral bleaching rubric, input fields, a Submit button, error and success toast messages, and a list of recent entries. |
-| Novio, Jann Aldred A. | [dredeu](https://github.com/dredeu) | Alerts, weather integration, revisit scheduling, and the **Alerts screen**. Methods: `checkSeverity()`, `triggerAlert()`, `checkSeasonalAlerts()`, `checkWeatherWarnings()`, and the `WeatherService` / `RevisitScheduler` methods. The screen has a list of high-severity alerts with revisit schedules, an alert banner, a seasonal alerts section, and a weather and sea-condition section with a location selector and refresh button. |
-| Moren, Kylle P. | [Kylle55](https://github.com/Kylle55) | Reports, main window, and the **Home dashboard**. Methods: `filterEntries()`, `analyzeData()`, `exportReport()`, `main()`, and `showMenu()`. The Reports screen has filters, a summary, a coral bleaching bar chart, a results list, and TXT, CSV, or JSON export. She also connects the four screens in the main window and builds the Home dashboard. |
+| Member | SR-Code | GitHub | Role |
+|---|---|---|---|
+| Limjoco, Gene Kenneth V. | `25-06773` | [kenn-kanekiii](https://github.com/kenn-kanekiii) | Data logging, file persistence, and the **Log Entry screen**. Methods: `logSpeciesSighting()`, `logCoralHealth()`, `logDebris()`, `validateEntry()`, `getAllEntries()`, and `FileHandler.save()` / `load()`. The screen has an entry type choice, site quick-fill presets, the coral bleaching rubric, input fields, a Submit button, error and success toast messages, and a list of recent entries. |
+| Novio, Jann Aldred A. | `25-03612` | [dredeu](https://github.com/dredeu) | Alerts, weather integration, revisit scheduling, and the **Alerts screen**. Methods: `checkSeverity()`, `triggerAlert()`, `checkSeasonalAlerts()`, `checkWeatherWarnings()`, and the `WeatherService` / `RevisitScheduler` / `VisitPlanner` methods. The screen has a list of high-severity alerts with revisit schedules, an alert banner, a seasonal alerts section, and a weather and sea-condition section with a location selector and refresh button. |
+| Moren, Kylle P. | `25-06751` | [Kylle55](https://github.com/Kylle55) | Reports, main window, and the **Home dashboard**. Methods: `filterEntries()`, `analyzeData()`, `exportReport()`, `main()`, and `showMenu()`. The Reports screen has filters, a summary, a coral bleaching bar chart, a results list, and TXT, CSV, or JSON export. She also connects the four screens in the main window and builds the Home dashboard. |
 
 ### Development Schedule
 
 | Week | Activity | Expected Output |
 |---|---|---|
-| 1 | Problem identification, SDG 14 alignment, requirement gathering, and system proposal preparation | Approved project proposal and program flowchart |
-| 2 | Design and implementation of the abstract `Entry` class, subclasses, and validation rules in `DataLogger` | Working domain classes and input validation |
-| 3 | Implementation of local file persistence in `FileHandler` using `marilog-data.txt` | Persistent saving and reloading of records |
-| 4 | Implementation of severity checks, seasonal marine alerts, and `RevisitScheduler` | Working alert triggers and revisit date calculations |
-| 5 | Integration of the Open-Meteo Marine API in `WeatherService` and report filtering/export in `ReportService` | Live sea temperature and wave warnings, and TXT/CSV/JSON export |
-| 6 | Development of the Java Swing GUI (`Main`, `Gui`, `HomeScreenUI`, `LogScreen`, `AlertsUI`, `ReportsUI`) | Complete four-screen graphical desktop application |
-| 7 | System testing, exception handling checks, repository cleanup, and final project documentation | Completed MariLog program and final project documentation |
+| 1 | Planning and requirements, SDG 14 alignment, and system proposal preparation | Approved Project Proposal and program flowchart |
+| 2 | System and class design of the abstract `Entry` class, subclasses, and validation rules | Class/UML Diagram and domain models |
+| 3 | Initial coding and implementation of local file persistence in `FileHandler` (`marilog-data.txt`) | Basic classes and persistent saving/reloading of records |
+| 4–5 | Feature development: severity alerts, seasonal notices, `RevisitScheduler`, Open-Meteo API integration, and `ReportService` exports | Working backend features and live marine weather warnings |
+| 6 | OOP implementation and full Java Swing GUI (`Main`, `Gui`, `HomeScreen`, `LogScreen`, `AlertScreen`, `AlertsScreenUI`, `ReportsScreen`) | Completed OOP features and four-screen desktop application |
+| 7 | Testing, debugging, and exception handling verification | Tested application |
+| 8 | Documentation, repository cleanup, and final presentation | Final project deliverables |
 
 ## 9. OOP Concepts Demonstrated
 
 | OOP Concept | How It Was Used |
 |---|---|
-| **Classes and Objects** | Every logged observation is an object of an entry class (`SpeciesEntry`, `CoralEntry`, `DebrisEntry`). The program also includes `DataLogger`, `FileHandler`, `AlertScreen`, `Alert`, `WeatherService`, `RevisitScheduler`, `ReportService`, `Main`, `Gui`, `HomeScreenUI`, `LogScreen`, `AlertsUI`, `ReportsUI`, `GreetingHero`, and `WeatherIcon`. |
+| **Classes and Objects** | Every logged observation is an object of an entry class (`SpeciesEntry`, `CoralEntry`, `DebrisEntry` in `Entry.java`). The program also includes `DataLogger`, `FileHandler`, `AlertScreen`, `AlertsScreenUI`, `Alert`, `WeatherService`, `RevisitScheduler`, `VisitPlanner`, `ReportService`, `Main`, `Gui`, `HomeScreen`, `LogScreen`, `ReportsScreen`, `GreetingHero`, `WeatherIcon`, and `Fonts`. |
 | **Methods** | Each job in the program is its own method, such as `logSpeciesSighting()`, `logCoralHealth()`, `logDebris()`, `validateEntry()`, `checkSeverity()`, `triggerAlert()`, `checkSeasonalAlerts()`, `checkWeatherWarnings()`, `filterEntries()`, `analyzeData()`, and `exportReport()`. |
 | **Encapsulation** | The attributes of `Entry` and its child classes are private and are accessed through getters and setters. The list of entries is kept private inside `DataLogger`, and other classes access it only through `getAllEntries()`, which returns a defensive copy. |
-| **Inheritance** | `Entry` is the parent class with the shared attributes (id, location, latitude, longitude, date, severity). `SpeciesEntry`, `CoralEntry`, and `DebrisEntry` extend it and add their own attributes. Similarly, the four screen classes extend the abstract `Screen` class. |
+| **Inheritance** | `Entry` is the parent class with the shared attributes (`id`, `location`, `latitude`, `longitude`, `date`, `severity`). `SpeciesEntry`, `CoralEntry`, and `DebrisEntry` extend it and add their own attributes. Similarly, the screen classes extend the base `Screen` abstraction. |
 | **Polymorphism** | Each child class overrides `getType()`, `isHighSeverity()`, and `getSummary()` with its own rules (for example, coral is high severity above 70% bleaching, while debris is high severity at 50 or more). One loop over a list of `Entry` objects checks and summarizes every type of entry. |
 | **Abstraction** | `Entry` is an abstract class that declares `getType()`, `isHighSeverity()`, and `getSummary()` without a body, letting each child class define how they work. `Screen` abstracts the screen layout methods, and `Gui.Host` decouples the UI screens from `Main`. |
 | **Exception Handling** | `try-catch` is used for `NumberFormatException` when a user types invalid numbers or coordinates, `DateTimeParseException` for malformed dates, `IOException` when saving or exporting a report to a file, and HTTP/network errors when querying Open-Meteo. The app shows clear toast messages instead of crashing. |
 | **Array/Data Handling** | An `ArrayList` of `Entry` objects stores all logged entries, and `ArrayList` of `Alert` and `String` objects holds alerts and warnings. `HashMap`, `LinkedHashMap`, and `HashSet` are used for station coordinates, weather caching, debris totals, and counting unique sites. |
 
-### Implemented Classes
+### Implemented Files & Classes
 
-| Class | Purpose | Main Attributes | Main Methods |
+| File / Class | Purpose | Main Attributes | Main Methods |
 |---|---|---|---|
-| `Main` | Main application window (JFrame) and entry point; manages screen navigation, header, bottom navigation bar, and alert badge | `logger`, `alerts`, `cards`, `body`, `toast`, `nav`, `screens` | `main()`, `showMenu()`, `bottomNav()`, `go()`, `entryLogged()`, `updateBadge()` |
-| `Entry` (abstract) | Parent class for all logged marine observations | `id`, `location`, `latitude`, `longitude`, `date`, `severity` | `getType()`, `isHighSeverity()`, `getSummary()`, getters and setters |
-| `SpeciesEntry` | Stores marine species sighting observations | `speciesName`, `count` | `getType()`, `isHighSeverity()`, `getSummary()` |
-| `CoralEntry` | Stores coral reef bleaching observations | `bleachingPercent`, `HIGH_BLEACHING` | `getType()`, `isHighSeverity()`, `getSummary()` |
-| `DebrisEntry` | Stores coastal debris concentration observations | `debrisType`, `concentration`, `HAZARDOUS_CONCENTRATION` | `getType()`, `isHighSeverity()`, `getSummary()` |
-| `DataLogger` | Validates, stores, and retrieves all logged observation entries | `entries` (`ArrayList<Entry>`), `loaded` | `logSpeciesSighting()`, `logCoralHealth()`, `logDebris()`, `validateEntry()`, `getAllEntries()` |
-| `FileHandler` | Saves entries to `marilog-data.txt` and reloads them on startup | `FILE` (`marilog-data.txt`) | `save()`, `load()` |
-| `AlertScreen` and `Alert` | Checks entry severity, triggers alerts, and checks seasonal and weather warnings | `alertHistory`, `RULES`, `HEAT_WAVE_TEMP`, `ROUGH_SEA_WAVE`, `weather` | `checkSeverity()`, `triggerAlert()`, `checkSeasonalAlerts()`, `checkWeatherWarnings()` |
-| `WeatherService` | Fetches live sea surface temperature and wave height from Open-Meteo | Open-Meteo Marine API endpoint URL | `getSeaTemperature()`, `getWaveHeight()`, `fetch()` |
-| `RevisitScheduler` | Calculates follow-up revisit dates and post-event checks by severity | Revisit day rules (7, 14, 21, 30, and 105 days) | `getRevisitDays()`, `getFollowUpDays()`, `getNextRevisitDate()`, `getScheduleText()` |
-| `ReportService` | Filters entries, computes summaries, and exports reports to TXT, CSV, or JSON | `Analysis` (`averageBleaching`, `totalSightings`, `mostCommonDebris`) | `filterEntries()`, `analyzeData()`, `exportReport()`, `toTxt()`, `toCsv()`, `toJson()` |
-| `Gui` and screen classes | Builds the Home, Log, Alerts, and Reports screens, charts, and toast banners | `HomeScreenUI`, `LogScreen`, `AlertsUI`, `ReportsUI`, `Sites.ALL` | `build()`, `refresh()`, `submit()`, `fillResults()`, `doExport()` |
+| `Main.java` | Main application window (`JFrame`) and entry point; manages screen navigation, header, bottom navigation bar, and alert badge | `logger`, `alerts`, `cards`, `body`, `toast`, `nav`, `screens` | `main()`, `showMenu()`, `bottomNav()`, `go()`, `entryLogged()`, `updateBadge()` |
+| `Entry.java` (`Entry`, `SpeciesEntry`, `CoralEntry`, `DebrisEntry`) | Abstract parent class and specialized observation subclasses for marine species, coral bleaching, and coastal debris | `id`, `location`, `latitude`, `longitude`, `date`, `severity`, `speciesName`, `count`, `bleachingPercent`, `debrisType`, `concentration` | `getType()`, `isHighSeverity()`, `getSummary()`, getters and setters |
+| `LogScreen.java` (`LogScreen` & `DataLogger`) | Validates, logs, and displays observation entries with reef presets and bleaching rubric | `entries` (`ArrayList<Entry>`), `loaded` | `logSpeciesSighting()`, `logCoralHealth()`, `logDebris()`, `validateEntry()`, `getAllEntries()` |
+| `FileHandler.java` | Saves entries to `marilog-data.txt` and reloads them on startup | `FILE` (`marilog-data.txt`) | `save()`, `load()` |
+| `AlertScreen.java` & `AlertsScreenUI.java` | Checks entry severity, triggers alerts, displays seasonal and weather warnings, and fetches Open-Meteo marine data | `alertHistory`, `RULES`, `HEAT_WAVE_TEMP`, `ROUGH_SEA_WAVE`, `weather` | `checkSeverity()`, `triggerAlert()`, `checkSeasonalAlerts()`, `checkWeatherWarnings()`, `getSeaTemperature()`, `getWaveHeight()` |
+| `RevisitScheduler.java` & `VisitPlanner.java` | Calculates follow-up revisit dates and post-event checks by severity | Revisit day rules (7, 14, 21, 30, and 105 days) | `getRevisitDays()`, `getFollowUpDays()`, `getNextRevisitDate()`, `getScheduleText()` |
+| `ReportService.java` & `ReportsScreen.java` | Filters entries, computes summaries, renders the bleaching bar chart, and exports reports to TXT, CSV, or JSON | `Analysis` (`averageBleaching`, `totalSightings`, `mostCommonDebris`) | `filterEntries()`, `analyzeData()`, `exportReport()`, `toTxt()`, `toCsv()`, `toJson()` |
+| `Gui.java`, `HomeScreen.java`, `GreetingHero.java`, `WeatherIcon.java`, `Fonts.java` | Builds the shared Swing UI components, Home dashboard, custom Montserrat font loader, and toast banners | `HomeScreen`, `GreetingHero`, `WeatherIcon`, `Fonts`, `Sites.ALL` | `build()`, `refresh()`, `submit()`, `fillResults()`, `doExport()` |
 
 ## 10. Instructions for Running the Program
 
 ### Requirements
 
 - **JDK 11 or newer.** Check with `java -version` and `javac -version`.
-- An **internet connection** for the live sea temperature and wave height (the rest of the app works without it).
-- The **`images` folder** from the repository (`MariLog Header.png` and `weather icon.png`). The app loads these at startup, so keep the folder next to the `.java` files (on the classpath). The app will not open without them.
+- An **internet connection** for live sea surface temperature and wave height (the rest of the app works completely offline).
+- The **`images` folder** (`MariLog Header.png` and `weather icon.png`) and **`fonts` folder** (`Montserrat-Bold.ttf` and `Montserrat-Regular.ttf`) inside the `MariLog/` directory. Keep both folders next to the `.java` files so they load properly at startup.
 
 ### Run from the terminal
 
-1. Clone the repository and go into the folder that contains `Main.java`:
+1. Clone the repository and go into the `MariLog` folder that contains `Main.java`:
    ```bash
-   git clone https://github.com/kenn-kanekiii/Team-Ryzza-Repository.git
-   cd Team-Ryzza-Repository
+   git clone [https://github.com/kenn-kanekiii/Team-Ryzza-Repository.git](https://github.com/kenn-kanekiii/Team-Ryzza-Repository.git)
+   cd Team-Ryzza-Repository/MariLog
    ```
-2. Compile all the files:
+2. Compile all the Java files:
    ```bash
    javac *.java
    ```
@@ -244,28 +241,28 @@ END
 
 ### Run from an IDE (VS Code, IntelliJ, or Eclipse)
 
-1. Open the repository folder as a Java project.
-2. Make sure the `images` folder is on the classpath (in VS Code or IntelliJ, keep it in the same folder as the sources or mark it as a resources folder).
+1. Open the `MariLog` folder (or repository root) as a Java project.
+2. Make sure the `images` and `fonts` folders are on the classpath (keep them in the same working directory as the `.java` source files or mark them as resource folders).
 3. Run `Main.java`.
 
 ### Try it out
 
 1. On the **Log** screen, choose **Coral**, click a reef preset (for example, Anilao Cove), set the bleaching slider to **85%**, and press **Submit**.
-2. A red high-severity alert banner appears, the badge on the **Alerts** tab goes up, and the revisit schedule shows a 7-day revisit and a 105-day post-event check.
-3. Open **Alerts** to see the alert, the seasonal notices, and the sea-condition warnings (refresh to fetch new weather data).
+2. A red high-severity alert banner appears, the badge on the **Alerts** tab goes up, and the revisit schedule shows a **7-day revisit** and a **105-day post-event check**.
+3. Open **Alerts** to see the active alert, seasonal marine notices, and sea-condition warnings (press Refresh to fetch live weather data).
 4. Open **Reports**, filter by type, pick **CSV**, and press **Export**. The file `marilog-report.csv` is saved in the folder where you ran the app.
 
 ### Where the files go
 
 | File | What it is |
 |---|---|
-| `marilog-data.txt` | Saved entries, created the first time you log one and loaded on every start (in the folder where you run the app) |
-| `marilog-report.txt`, `.csv`, or `.json` | The exported report |
+| `marilog-data.txt` | Saved entries, created the first time you log one and loaded on every start (in the `MariLog/` folder where you run the app) |
+| `marilog-report.txt`, `.csv`, or `.json` | The exported report file |
 
 ### Troubleshooting
 
-- **`Could not find or load main class Main`**: run `java Main` from the folder that holds the compiled `.class` files.
-- **Error or blank window right at startup**: the `images` folder is missing or not on the classpath.
+- **`Could not find or load main class Main`**: run `java Main` from inside the `MariLog/` folder that holds the compiled `.class` files.
+- **Error or blank window right at startup**: the `images` or `fonts` folder is missing or not in the working directory/classpath.
 - **"Weather data unavailable"**: there is no internet connection, or Open-Meteo has no ocean data for those coordinates.
 
 ## 11. Sample Screenshots
@@ -280,17 +277,31 @@ END
 
 ## 12. Known Limitations
 
-- The system is a desktop application (390 × 720 Java Swing window), so there is no mobile or web version.
-- Records are saved locally in `marilog-data.txt` and are not automatically shared between devices.
-- Users cannot yet edit or delete existing records within the application.
-- The accuracy of observations depends on the information entered by users.
-- An internet connection is needed to retrieve weather data, which may not be available for all coordinates.
-- Weather warnings and seasonal notices are configured for demonstration and early-warning purposes only and should not be treated as official advisories. The seasonal dates and the heat-stress and rough-sea thresholds (`AlertScreen.java`) are sample values.
-- Alerts and revisit schedules are shown only within the application and apply to selected observation types (revisit schedules are for coral and debris).
+- The system is a desktop application with a fixed `390 × 720` Java Swing window, so there is no mobile or web version.
+- Records are saved locally in a plain text file (`marilog-data.txt`) and are not automatically shared between devices.
+- The system has no user accounts, and users cannot yet edit or delete existing records within the application.
+- The accuracy of observations depends on the information entered by users (with coral bleaching estimated visually using the built-in rubric), and photo attachments are not supported.
+- Map presets currently focus on Batangas Province, and severity thresholds (`> 70%` coral bleaching and `>= 50` debris per 100 m²) are fixed in code.
+- An internet connection is needed to retrieve live weather data, which may not be available for all coordinates.
+- Weather warnings and seasonal notices use sample values for demonstration and early-warning purposes only and should not be treated as official maritime advisories.
+- The date filter matches one exact date rather than a date range, the bar chart visualizes coral bleaching percentages only, and revisit schedules apply specifically to coral and debris observations.
 
 ## 13. Future Improvements
 
-- Let users edit and delete saved records.
-- Add an online database or cloud sync so records can be shared between devices and users.
-- Build mobile and web versions.
-- Replace the sample seasonal dates and weather thresholds with official data from agencies
+- Let users edit and delete saved records directly within the application.
+- Add user authentication and an online database or cloud sync so records can be shared across devices and researchers.
+- Build mobile and web versions alongside the desktop client, with support for photo attachments on field observations.
+- Expand date filtering to support month and custom date ranges, and add charts for species counts and debris trends.
+- Replace the sample seasonal dates and weather thresholds with live, official advisories from marine and meteorological agencies (such as BFAR and PAGASA).
+
+## 14. Project Contributors
+
+**Team Ryzza (Team 6)** — CS-2104  
+Bachelor of Science in Computer Science · College of Informatics and Computing Sciences  
+Batangas State University – The National Engineering University (Alangilan Campus)
+
+- **Gene Kenneth V. Limjoco** (`25-06773`) — [@kenn-kanekiii](https://github.com/kenn-kanekiii)
+- **Jann Aldred A. Novio** (`25-03612`) — [@dredeu](https://github.com/dredeu)
+- **Kylle P. Moren** (`25-06751`) — [@Kylle55](https://github.com/Kylle55)
+
+**Repository:** [https://github.com/kenn-kanekiii/Team-Ryzza-Repository](https://github.com/kenn-kanekiii/Team-Ryzza-Repository)
